@@ -1002,5 +1002,21 @@
   "2026-12-03/dev-brief.mp4": {
     "video_id": "9bodEk_TNK4",
     "uploaded_at": "2026-12-03T06:13:50.895952"
+  },
+  "2026-12-04/dotnet-brief.mp4": {
+    "video_id": "dAx-ZGtpvxk",
+    "uploaded_at": "2026-12-04T14:19:16.184393"
+  },
+  "2026-12-04/ai-brief.mp4": {
+    "video_id": "SJtwV9IhgDw",
+    "uploaded_at": "2026-12-04T14:20:18.058114"
+  },
+  "2026-12-04/cloud-brief.mp4": {
+    "video_id": "45fTJ0HnkSI",
+    "uploaded_at": "2026-12-04T14:21:19.670393"
+  },
+  "2026-12-04/dev-brief.mp4": {
+    "video_id": "GJpBScl775E",
+    "uploaded_at": "2026-12-04T14:22:21.353094"
   }
 }
