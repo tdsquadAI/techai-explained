@@ -52,11 +52,32 @@ for (const event of ['schedule', 'workflow_dispatch']) {
     await resolve(f.args);
     assert.equal(f.calls[0].endpoint, f.listArtifactsForRepo);
     assert.equal(f.calls[0].params.name, 'daily-briefs-2026-10-11');
+    assert.equal(f.calls.filter(call => call.endpoint).length, 1);
     assert.deepEqual(f.outputs, {
       run_id: '42', artifact_name: 'daily-briefs-2026-10-11', date: '2026-10-11',
     });
   });
 }
+
+test('scheduled retry falls back to the previous UTC date across a month boundary', async () => {
+  const f = fixture({ date: '2026-12-01', artifacts: [
+    { id: 20, name: 'daily-briefs-2026-12-01', expired: true, workflow_run: { id: 43 } },
+    { id: 10, name: 'daily-briefs-2026-11-30', expired: false, workflow_run: { id: 42 } },
+  ] });
+  await resolve(f.args);
+  assert.deepEqual(f.calls.filter(call => call.endpoint).map(call => call.params.name), [
+    'daily-briefs-2026-12-01', 'daily-briefs-2026-11-30',
+  ]);
+  assert.deepEqual(f.outputs, {
+    run_id: '42', artifact_name: 'daily-briefs-2026-11-30', date: '2026-11-30',
+  });
+});
+
+test('manual dispatch never falls back to a different content date', async () => {
+  const f = fixture({ event: 'workflow_dispatch', date: '2026-10-12' });
+  await assert.rejects(resolve(f.args), /for 2026-10-12\./);
+  assert.equal(f.calls.length, 1);
+});
 
 test('workflow_run preserves the source artifact date across midnight', async () => {
   const f = fixture({ event: 'workflow_run', date: '2026-10-12' });
@@ -77,7 +98,7 @@ for (const date of ['2026-02-30', '2026-13-01', '11-10-2026', '']) {
 for (const artifacts of [
   [],
   [{ id: 10, name: 'daily-briefs-2026-10-11', expired: true }],
-  [{ id: 10, name: 'daily-briefs-2026-10-10', expired: false }],
+  [{ id: 10, name: 'daily-briefs-2026-10-09', expired: false, workflow_run: { id: 42 } }],
 ]) {
   test(`fails explicitly for unavailable requested artifact ${JSON.stringify(artifacts)}`, async () => {
     const f = fixture({ artifacts });
