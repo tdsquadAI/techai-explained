@@ -1178,5 +1178,21 @@
   "2026-12-13/gamedev-brief.mp4": {
     "video_id": "IfcFMvIeJnk",
     "uploaded_at": "2026-12-13T21:00:12.361809"
+  },
+  "2026-12-15/dotnet-brief.mp4": {
+    "video_id": "x7VZ_ai4jC0",
+    "uploaded_at": "2026-12-15T00:23:29.575059"
+  },
+  "2026-12-15/ai-brief.mp4": {
+    "video_id": "KfKA8iUpjh8",
+    "uploaded_at": "2026-12-15T00:24:31.618648"
+  },
+  "2026-12-15/cloud-brief.mp4": {
+    "video_id": "uyi0QuCwtvk",
+    "uploaded_at": "2026-12-15T00:25:33.139330"
+  },
+  "2026-12-15/dev-brief.mp4": {
+    "video_id": "N2VNLlHL2sw",
+    "uploaded_at": "2026-12-15T00:26:34.382076"
   }
 }
